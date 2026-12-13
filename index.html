@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#045 Web Scraper — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" aria-label="Spider web logo"><circle cx="32" cy="32" r="26" fill="none" stroke="#d9a404" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f4f1e8" stroke-width="2.5"/><circle cx="32" cy="32" r="7" fill="none" stroke="#d9a404" stroke-width="2.5"/><path d="M32 6v52M6 32h52M14 14l36 36M50 14L14 50" stroke="#f4f1e8" stroke-width="2"/></svg>
+<div><h1>#045 Web Scraper <span class="badge">Intermediate</span></h1>
+<p class="sub">Paste HTML and extract structured data from it — title, headings, links, images, tables, text statistics and custom CSS-selector queries — using the browser's real DOM parser. <strong>It does not fetch any website</strong> (browsers block cross-origin scraping; real scrapers run server-side and must respect site terms and robots rules).</p></div>
+</header>
+<main>
+<section class="card"><h2>1 · Paste HTML source</h2>
+<p class="hint">Tip: open any page, view source, copy, paste here. Pasted markup is parsed inertly with <code>DOMParser</code> — scripts inside it never run.</p>
+<label for="html">HTML</label>
+<textarea id="html" placeholder="Paste HTML here, or load the sample page below."></textarea>
+<p class="err" id="err"></p>
+<div class="row">
+<button class="primary" id="scrapeBtn">Scrape / extract</button>
+<button id="sampleBtn">Load sample page</button>
+<button id="clearBtn">Clear</button>
+</div>
+<h3>Custom selector query</h3>
+<label for="selector">CSS SELECTOR (e.g. h2, a.nav, .price, table td)</label>
+<input id="selector" placeholder=".price">
+<p class="err" id="selErr"></p>
+<div class="row"><button id="queryBtn">Run selector on pasted HTML</button></div>
+<div id="queryOut"></div>
+<h3>Recent scrapes (summaries only)</h3>
+<div id="history"></div>
+</section>
+<section class="card"><h2>2 · Extracted data</h2>
+<div id="results"><div class="empty">Nothing scraped yet. Paste HTML or load the sample, then press Scrape.</div></div>
+<div class="row">
+<button id="copyBtn">Copy JSON</button>
+<button id="downloadBtn">Download JSON</button>
+</div>
+<p class="ok" id="copyOk"></p>
+<h3>JSON output</h3>
+<pre id="jsonOut">{ }</pre>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
